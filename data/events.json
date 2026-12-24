@@ -119,5 +119,27 @@
         "email": "habibajavaid17@gmail.com",
         "description": "to give student skill",
         "poster": "65e4040ef7669dd9.webp"
+    },
+    {
+        "id": 12,
+        "title": "welcome party",
+        "category": "Social",
+        "date": "2026-12-30",
+        "place": "university",
+        "seats": 50,
+        "email": "habibajavaid17@gmail.com",
+        "description": "the welcome party of student",
+        "poster": "61ff8df904bc437f.jpg"
+    },
+    {
+        "id": 13,
+        "title": "farewell",
+        "category": "Social",
+        "date": "2027-01-07",
+        "place": "auditorium",
+        "seats": 30,
+        "email": "habibajavaid17@gmail.com",
+        "description": "for final year student",
+        "poster": null
     }
 ]
