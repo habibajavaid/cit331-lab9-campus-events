@@ -54,3 +54,23 @@ A list of associative arrays matches a JSON array of objects.
    - `array_filter()` — count of upcoming events (and/or past events)
    - `array_column()` + `array_sum()` — total seats in total (or `array_reduce()`)
    - `array_count_values()` + `count()` — number of distinct categories
+
+
+
+   ## Task 4: add
+
+1. What is Post-Redirect-Get and which problem does it solve?
+   Post-Redirect-Get (PRG) is a pattern where a POST form submission is processed by the server and then answered with an HTTP redirect (302/303) to a GET page (e.g., redirecting to events.php?msg=added). It solves the problem of duplicate form submissions: when the user refreshes the page or clicks Back, the browser performs a harmless GET request instead of resubmitting the POST data and creating duplicate events.
+
+2. Which function validated the seats? What does it return for "ten"?
+   filter_var($seats, FILTER_VALIDATE_INT, ...) was used. For "ten", filter_var() returns false (not a valid integer), so validation fails and adds an error message to the errors list.
+
+3. How is the date validated (two checks)?
+   1) First check: format/validity check using DateTimeImmutable::createFromFormat("!Y-m-d", $date) (or filter/pattern) and verifying the formatted date matches the input exactly (and has no errors like invalid day such as 2027-02-31).
+   2) Second check: logical/range check comparing the date to today's date or allowed range (e.g., ensuring it is a valid real date and/or in the future / not empty), plus checking against the expected YYYY-MM-DD structure.
+
+4. What was the message when I changed the category value in DevTools?
+   An error message saying the category is invalid / must be one of the allowed categories (whitelist validation failed, e.g., "Category must be one of: Social, Workshop, Talk, Competition"). Because the server validates against a whitelist array, tampering with the <select> in DevTools is rejected.
+
+5. Where should text be escaped: when it is saved or when it is printed? Why?
+   When it is printed (output), using e() / htmlspecialchars(). Store the raw original text in the JSON file so the data stays accurate and flexible for other outputs (like JSON API or CSV export). Escaping at print time prevents XSS in HTML context without permanently altering the stored data (escaping on save would double-escape or corrupt text in non-HTML contexts).

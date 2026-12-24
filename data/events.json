@@ -64,5 +64,16 @@
         "email": "society@example.edu",
         "description": "Present your best project to a panel and get live feedback.",
         "poster": null
+    },
+    {
+        "id": 7,
+        "title": "bone fire",
+        "category": "Social",
+        "date": "2026-12-24",
+        "place": "10,000",
+        "seats": 300,
+        "email": "habibajavaid17@gmail.com",
+        "description": "this is web page",
+        "poster": null
     }
 ]
