@@ -74,3 +74,30 @@ A list of associative arrays matches a JSON array of objects.
 
 5. Where should text be escaped: when it is saved or when it is printed? Why?
    When it is printed (output), using e() / htmlspecialchars(). Store the raw original text in the JSON file so the data stays accurate and flexible for other outputs (like JSON API or CSV export). Escaping at print time prevents XSS in HTML context without permanently altering the stored data (escaping on save would double-escape or corrupt text in non-HTML contexts).
+
+
+
+   ## Task 5: delete and export
+
+### HTTP Status Code Test Table
+
+| Request | Expected Status Code | Actual Status Code / Result |
+|---|---|---|
+| GET delete.php?id=1 | 405 Method Not Allowed | 405 Method Not Allowed ("POST required") |
+| GET delete.php (no id) | 405 Method Not Allowed | 405 Method Not Allowed |
+| POST delete.php?id=9999 (missing id) | 404 Not Found | 404 Not Found ("Event not found") |
+| POST delete.php?id=1 (valid) | 302 Found (Redirect) | 302 Redirect to events.php?msg=deleted |
+| GET export.php | 200 OK | 200 OK (downloads events.csv) |
+
+1. Why must delete use POST?
+   HTTP GET requests should be safe and idempotent (only read data, never change state). If delete used GET, a browser preloader, search engine crawler, or an attacker embedding an image/link (<img src="delete.php?id=1">) could accidentally or maliciously delete events just by visiting or loading a URL. Requiring POST prevents accidental deletions via links/URLs and forces an explicit form submission.
+
+2. What do the two headers in export.php do?
+   - `header("Content-Type: text/csv; charset=utf-8");` tells the browser the response is a CSV file, not HTML.
+   - `header("Content-Disposition: attachment; filename=\"events.csv\"");` tells the browser to download the response as a file named events.csv instead of displaying it in the browser window.
+
+3. Why does delete.php use basename() before unlink()?
+   To prevent path traversal attacks. If an event's poster path came from user-controlled data (e.g., "../../includes/functions.php"), calling basename() strips away any directory components and returns only the filename, ensuring unlink() only deletes inside the intended uploads/ folder and cannot delete arbitrary files on the server.
+
+4. What does fputcsv do for a value that contains a comma?
+   It automatically wraps that field in double quotes (e.g., "Main Hall, Block A") and escapes any internal double quotes so the comma is treated as part of the value rather than as a column separator, keeping the CSV structure valid when opened in Excel/Sheets.
