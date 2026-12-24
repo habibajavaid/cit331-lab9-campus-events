@@ -62,7 +62,7 @@ $sorted = $events;
 usort($sorted, fn (array $a, array $b) => $b["seats"] <=> $a["seats"]);
 $grouped = [];
 foreach ($events as $ev) {
-    $grouped[$ev["category"]] = $ev["title"];
+    $grouped[$ev["category"]][] = $ev["title"];
 }
 ?>
 <h3>4. Array functions</h3>
