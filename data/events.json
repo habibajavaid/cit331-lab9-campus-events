@@ -89,13 +89,35 @@
     },
     {
         "id": 9,
-        "title": "",
-        "category": "",
-        "date": "",
-        "place": "",
-        "seats": null,
-        "email": "",
-        "description": "",
+        "title": "cv seminar",
+        "category": "Workshop",
+        "date": "2026-12-24",
+        "place": "auditorium",
+        "seats": 34,
+        "email": "habibajavaid17@gmail.com",
+        "description": "cbcjhbfyrhb",
         "poster": null
+    },
+    {
+        "id": 10,
+        "title": "bchbhbcbcbhc",
+        "category": "Workshop",
+        "date": "2026-12-24",
+        "place": "ssss",
+        "seats": 44,
+        "email": "habibajavaid17@gmail.com",
+        "description": "hfhbchdcfmcbjhbcjhdbcnbcbbnc",
+        "poster": "a950649c7e7df0ab.jpg"
+    },
+    {
+        "id": 11,
+        "title": "software visit",
+        "category": "Workshop",
+        "date": "2027-01-24",
+        "place": "programer force",
+        "seats": 45,
+        "email": "habibajavaid17@gmail.com",
+        "description": "to give student skill",
+        "poster": "65e4040ef7669dd9.webp"
     }
 ]

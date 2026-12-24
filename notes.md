@@ -101,3 +101,31 @@ A list of associative arrays matches a JSON array of objects.
 
 4. What does fputcsv do for a value that contains a comma?
    It automatically wraps that field in double quotes (e.g., "Main Hall, Block A") and escapes any internal double quotes so the comma is treated as part of the value rather than as a column separator, keeping the CSV structure valid when opened in Excel/Sheets.
+
+
+   ## Task 6: upload
+
+| Test | Result |
+|---|---|
+| Normal PNG | Accepted. Saved to `uploads/` with a random 16-char hex name, and thumbnail shown in the Poster column of `events.php`. |
+| File over 1 MB | Rejected. Validation error shown: "The poster must be smaller than 1 MB." |
+| fake.jpg (really text) | Rejected. `finfo` detects `text/plain` (not in allowed image MIME types), so error shown: "The poster must be a real JPG, PNG or WEBP image." |
+| shell.png (really PHP) | Rejected. `finfo` detects PHP/text MIME type instead of `image/png`, and `getimagesize()` returns false, so it is blocked. |
+
+1. Why is the real type checked with finfo and not with the file name or the browser's type?
+   The file extension (file name) and the browser-supplied `$_FILES["poster"]["type"]` can both be easily forged by an attacker. For example, a user can rename `shell.php` to `shell.png` or alter the HTTP request header to say `image/png`. `finfo` inspects the actual bytes/magic numbers inside the file on the server, and combined with `getimagesize()`, it reliably confirms the file is genuinely an image.
+
+2. Why does the file get a random name?
+   - Prevents filename collisions (two users uploading `poster.png` would overwrite each other).
+   - Prevents attackers from choosing dangerous filenames (like `shell.php` or path traversal `../functions.php`).
+   - Makes the uploaded file path unguessable (`bin2hex(random_bytes(8))`).
+   - Ensures the extension matches the verified MIME type (`.jpg`, `.png`, `.webp`).
+
+3. What does .htaccess in uploads protect against?
+   It disables script execution inside the `uploads/` folder (blocks PHP/Apache from running `.php` files there). Even if a malicious script somehow bypassed the MIME checks and got uploaded, Apache would serve it as plain text instead of executing it, preventing Remote Code Execution (RCE).
+
+4. Which PHP settings limit upload size? (Search upload_max_filesize in php.ini.)
+   - `upload_max_filesize` — maximum size allowed for a single uploaded file (e.g. `2M` in `php.ini`).
+   - `post_max_size` — maximum size of the entire POST request (must be >= `upload_max_filesize`).
+   - `max_file_uploads` — maximum number of files allowed per request.
+   - `memory_limit` — caps memory used when processing uploads.
