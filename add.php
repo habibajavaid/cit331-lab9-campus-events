@@ -86,8 +86,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         }
         $errors[] = "The event could not be saved. Try again later.";
     }
-}
- 
+
 $pageTitle = "Add event";
 require __DIR__ . "/includes/header.php";
 ?>

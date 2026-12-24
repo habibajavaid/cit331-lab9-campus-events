@@ -86,5 +86,16 @@
         "email": "test@example.com",
         "description": "revision before final exam",
         "poster": null
+    },
+    {
+        "id": 9,
+        "title": "",
+        "category": "",
+        "date": "",
+        "place": "",
+        "seats": null,
+        "email": "",
+        "description": "",
+        "poster": null
     }
 ]
