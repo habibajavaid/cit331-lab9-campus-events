@@ -129,3 +129,20 @@ A list of associative arrays matches a JSON array of objects.
    - `post_max_size` — maximum size of the entire POST request (must be >= `upload_max_filesize`).
    - `max_file_uploads` — maximum number of files allowed per request.
    - `memory_limit` — caps memory used when processing uploads.
+
+
+
+   ## Task 7: attack table
+| # | What I did | What happened | Code that stopped it |
+|---|---|---|---|
+| 1 | Added an event with title `<img src=x onerror=alert(1)>` | Displayed as literal text in the table; no alert/script ran | `e()` using `htmlspecialchars()` when printing title |
+| 2 | Opened `events.php?q=<script>alert(1)</script>` | Shown as literal text inside the search box; no alert/script ran | `e($q)` when printing the search input value |
+| 3 | Opened `delete.php` directly in the address bar (GET) | HTTP 405 Method Not Allowed; no data changed | `if ($_SERVER["REQUEST_METHOD"] !== "POST") { http_response_code(405); exit(...); }` |
+| 4 | Sent POST to `delete.php` with `id=abc` (changed hidden input in DevTools) | Redirected/shown "does not exist"; no data changed | `filter_var($id, FILTER_VALIDATE_INT)` + 404 check / "event does not exist" |
+| 5 | Uploaded a 2 MB image | Size error message shown; event not saved | `$file["size"] > 1_000_000` check in `add.php` |
+| 6 | Uploaded a text file renamed to `.png` | Image validation error shown; nothing saved | `finfo` MIME check (`FILEINFO_MIME_TYPE`) + `getimagesize()` check |
+| 7 | Opened `data/events.json` and `uploads/` in browser | 403 Forbidden / access refused; directory listing blocked | `.htaccess` (`Require all denied` / `Options -Indexes`) in `data/` and `uploads/` |
+| 8 | Opened `api/events.php?id=1%20OR%201=1` | 404 JSON error (`id` validated as integer) | `filter_var($id, FILTER_VALIDATE_INT)` + `http_response_code(404)` in `api/events.php` |
+
+Something I would still improve (hint: CSRF tokens for forms, login for the admin pages, a real database):
+Add CSRF tokens to the add and delete forms so cross-site requests cannot delete events, add login/authentication to protect admin pages, and move storage from JSON files to a real database (e.g., SQLite/MySQL with prepared statements) for better concurrency and security.
