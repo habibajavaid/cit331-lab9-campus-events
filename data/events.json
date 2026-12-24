@@ -75,5 +75,16 @@
         "email": "habibajavaid17@gmail.com",
         "description": "this is web page",
         "poster": null
+    },
+    {
+        "id": 8,
+        "title": "PHP Revision Session",
+        "category": "Workshop",
+        "date": "2026-12-24",
+        "place": "Lab 4",
+        "seats": 35,
+        "email": "test@example.com",
+        "description": "revision before final exam",
+        "poster": null
     }
 ]
